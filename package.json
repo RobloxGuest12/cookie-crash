@@ -1,0 +1,22 @@
+{
+  "name": "cookie-crash",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cookie Crash - 3D Christmas puppy party game",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node server/src/index.ts",
+    "dev:client": "vite -c client/vite.config.ts",
+    "build": "vite build -c client/vite.config.ts",
+    "check": "tsc -p client/tsconfig.json --noEmit",
+    "start": "node server/src/index.ts",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
